@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles, Send, Download } from 'lucide-react';
+import { Menu, X, Download, Send } from 'lucide-react';
 import gsap from 'gsap';
 import './Navbar.css';
 import resumePdf from '../assets/Yukesh_G_Resume.pdf';
@@ -13,7 +13,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -24,18 +24,6 @@ const Navbar = () => {
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     gsap.fromTo(
@@ -53,22 +41,37 @@ const Navbar = () => {
     { name: 'Contact', path: '/contact' }
   ];
 
+  // Ensures all nav links start at the top of the component/page immediately
+  const handleNavClick = () => {
+    setIsMobileMenuOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container nav-container">
-        <NavLink to="/" className="nav-logo" ref={logoRef} aria-label="Yukesh G Portfolio">
+        <NavLink 
+          to="/" 
+          className="nav-logo" 
+          ref={logoRef} 
+          onClick={handleNavClick}
+          aria-label="Yukesh G Portfolio"
+        >
           <span className="logo-symbol">&lt;</span>
           Yukesh<span className="logo-accent">.AI</span>
           <span className="logo-symbol">/&gt;</span>
         </NavLink>
 
-        {/* Desktop Nav */}
+        {/* Desktop Navigation */}
         <ul className="nav-links desktop-only">
           {navItems.map((item) => (
             <li key={item.name}>
               <NavLink 
                 to={item.path} 
                 className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                onClick={handleNavClick}
               >
                 {item.name}
               </NavLink>
@@ -76,7 +79,7 @@ const Navbar = () => {
           ))}
         </ul>
 
-        {/* Desktop Actions */}
+        {/* Desktop Quick Actions */}
         <div className="nav-actions desktop-only">
           <a 
             href={resumePdf} 
@@ -85,7 +88,11 @@ const Navbar = () => {
           >
             <Download size={14} /> Resume
           </a>
-          <NavLink to="/contact" className="btn btn-primary btn-sm nav-hire-btn">
+          <NavLink 
+            to="/contact" 
+            className="btn btn-primary btn-sm nav-hire-btn"
+            onClick={handleNavClick}
+          >
             <Send size={14} /> Connect
           </NavLink>
         </div>
@@ -97,53 +104,41 @@ const Navbar = () => {
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
+      </div>
 
-        {/* Mobile Backdrop & Drawer */}
-        <div 
-          className={`mobile-backdrop ${isMobileMenuOpen ? 'open' : ''}`}
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-
-        <div className={`mobile-drawer ${isMobileMenuOpen ? 'open' : ''}`}>
-          <div className="mobile-drawer-header">
-            <span className="mobile-drawer-title">Navigation</span>
-            <span className="status-badge">
-              <span className="status-dot"></span> Available for Work
-            </span>
-          </div>
-
-          <ul className="mobile-nav-links">
+      {/* Simple, Clean Mobile Dropdown Menu */}
+      <div className={`simple-mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
+        <div className="container mobile-menu-inner">
+          <ul className="simple-mobile-links">
             {navItems.map((item) => (
               <li key={item.name}>
                 <NavLink 
                   to={item.path} 
-                  className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={({ isActive }) => `simple-mobile-link ${isActive ? 'active' : ''}`}
+                  onClick={handleNavClick}
                 >
-                  <span>{item.name}</span>
-                  <Sparkles size={16} className="mobile-nav-sparkle" />
+                  {item.name}
                 </NavLink>
               </li>
             ))}
           </ul>
-
-          <div className="mobile-drawer-footer">
+          <div className="simple-mobile-actions">
             <a 
               href={resumePdf} 
               download="Yukesh_G_Resume.pdf"
-              className="btn btn-outline w-full"
+              className="btn btn-outline btn-sm"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <Download size={16} /> Download Resume
+              <Download size={14} /> Resume
             </a>
             <NavLink 
               to="/contact" 
-              className="btn btn-primary w-full"
-              onClick={() => setIsMobileMenuOpen(false)}
+              className="btn btn-primary btn-sm"
+              onClick={handleNavClick}
             >
-              <Send size={16} /> Get In Touch
+              <Send size={14} /> Connect
             </NavLink>
           </div>
         </div>
