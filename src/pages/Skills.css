@@ -1,0 +1,272 @@
+/* =========================================
+   Skills Page Styles - Strict Responsive & Animated
+   ========================================= */
+
+.skills-page {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.skills-hero {
+  padding: 5rem 0 2.5rem;
+  position: relative;
+}
+
+.skills-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+/* 2. Interactive Search & Category Filter */
+.skills-controls-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  background: rgba(18, 22, 30, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.skills-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.25rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.skills-search-input {
+  width: 100%;
+  padding: 0.95rem 2.8rem 0.95rem 3.2rem;
+  background: rgba(10, 13, 18, 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+  transition: all var(--transition-fast);
+}
+
+.skills-search-input:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+}
+
+.skills-search-input::placeholder {
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 1.25rem;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.search-clear-btn:hover {
+  color: var(--color-secondary);
+}
+
+.category-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  font-family: var(--font-main);
+}
+
+.category-pill:hover {
+  color: var(--color-text);
+  border-color: rgba(0, 255, 136, 0.3);
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.category-pill.active {
+  background: rgba(0, 255, 136, 0.12);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.15);
+}
+
+.skills-results-count {
+  font-size: 0.88rem;
+}
+
+/* Skills Grid */
+.skills-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-item-card {
+  padding: 1.5rem;
+  background: rgba(18, 22, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition-normal);
+}
+
+.skill-item-card:hover {
+  border-color: rgba(0, 255, 136, 0.35);
+  transform: translateY(-4px);
+  background: rgba(22, 28, 38, 0.85);
+  box-shadow: 0 10px 25px rgba(0, 255, 136, 0.06);
+}
+
+.skill-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.skill-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.skill-category-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  letter-spacing: 0.06em;
+}
+
+.skill-card-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.skill-check-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  opacity: 0.75;
+}
+
+.skill-card-desc {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-top: 0.65rem;
+}
+
+/* 3. Deep Dive GenAI Competencies */
+.genai-competencies-section {
+  background: rgba(12, 15, 20, 0.75);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.genai-spec-card {
+  padding: 2rem;
+  background: rgba(18, 22, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  transition: all var(--transition-normal);
+}
+
+.genai-spec-card:hover {
+  border-color: rgba(0, 255, 136, 0.35);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 255, 136, 0.06);
+}
+
+.spec-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* 4. CTA */
+.skills-cta-section {
+  padding: 5rem 0;
+}
+
+/* =========================================
+   STRICT MOBILE RESPONSIVE BREAKPOINTS
+   ========================================= */
+
+@media (max-width: 900px) {
+  .skills-showcase-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-hero {
+    padding-top: 4rem;
+  }
+
+  .skills-controls-box {
+    padding: 1.25rem;
+  }
+
+  .category-pills-row {
+    gap: 0.45rem;
+  }
+
+  .category-pill {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .skills-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .skill-item-card {
+    padding: 1.25rem;
+  }
+
+  .genai-spec-card {
+    padding: 1.5rem;
+  }
+}

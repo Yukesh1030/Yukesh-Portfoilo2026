@@ -1,0 +1,89 @@
+/* =========================================
+   Floating Scroll To Top Button - All Pages
+   ========================================= */
+
+.floating-scroll-top {
+  position: fixed;
+  bottom: 2.25rem;
+  right: 2.25rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(15, 19, 26, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 990;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8) translateY(16px);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 255, 136, 0.15);
+  outline: none;
+  overflow: hidden;
+}
+
+.floating-scroll-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.floating-scroll-top:hover {
+  background: rgba(0, 255, 136, 0.15);
+  border-color: var(--color-secondary);
+  color: #ffffff;
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 255, 136, 0.45);
+}
+
+.floating-scroll-top:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.scroll-top-arrow {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+
+.floating-scroll-top:hover .scroll-top-arrow {
+  transform: translateY(-2px);
+}
+
+.scroll-top-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.25) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.floating-scroll-top:hover .scroll-top-glow {
+  opacity: 1;
+}
+
+/* Strict mobile responsiveness */
+@media (max-width: 640px) {
+  .floating-scroll-top {
+    bottom: 1.5rem;
+    right: 1.25rem;
+    width: 44px;
+    height: 44px;
+  }
+
+  .floating-scroll-top.visible {
+    transform: scale(0.95) translateY(0);
+  }
+
+  .floating-scroll-top:hover {
+    transform: scale(1);
+  }
+}
